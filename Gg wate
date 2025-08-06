@@ -1,0 +1,111 @@
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/SaveManager.lua"))()
+local InterfaceManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/InterfaceManager.lua"))()
+
+local Window = Fluent:CreateWindow({
+    Title = "KR Hub" .. Fluent.Version,
+    SubTitle = "by KrWare",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(580, 460),
+    Acrylic = true,
+    Theme = "Dark",
+    MinimizeKey = Enum.KeyCode.LeftControl
+})
+
+local Tabs = {
+    Main = Window:AddTab({ Title = "Main", Icon = "star" }),
+    StealABrainrot = Window:AddTab({ Title = "Steal A Brainrot", Icon = "star" }),
+    Jailbreak = Window:AddTab({ Title = "Jailbreak", Icon = "key" }),
+    NightsInTheForest = Window:AddTab({ Title = "99 Nights In the Forest", Icon = "moon" }),
+    StrongestBattleGrounds = Window:AddTab({ Title = "The Strongest Battlegrounds", Icon = "sword" }),
+    Bedwars = Window:AddTab({ Title = "Bedwars", Icon = "shield" }),
+    Settings = Window:AddTab({ Title = "Settings", Icon = "settings" }) -- Moved after Bedwars
+}
+
+-- Notification example
+Fluent:Notify({
+    Title = "Fluent",
+    Content = "The script has been loaded.",
+    Duration = 8
+})
+
+-- Join Discord button
+Tabs.Main:AddButton({
+    Title = "Join the discord server!",
+    Description = "Click to join the Discord server",
+    Callback = function()
+        local InviteLink = "https://discord.gg/SpjH5fB4" -- Replace with your link
+        if setclipboard then
+            setclipboard(InviteLink)
+        end
+        game:GetService("StarterGui"):SetCore("SendNotification", {
+            Title = "Discord Link",
+            Text = "Discord invite link copied to clipboard!",
+            Duration = 5
+        })
+    end
+})
+
+-- Steal A Brainrot tab
+Tabs.StealABrainrot:AddButton({
+    Title = "Devil Hub",
+    Description = "Click to load Devil Hub script",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/DynaFetchy/Scripts/refs/heads/main/Loader.lua"))()
+    end
+})
+
+-- Jailbreak tab
+Tabs.Jailbreak:AddButton({
+    Title = "Jailbreak Script",
+    Description = "Loads Jailbreak farming script",
+    Callback = function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/BlitzIsKing/UniversalFarm/main/Loader/Regular'))()
+    end
+})
+
+-- 99 Nights In the Forest tab
+Tabs.NightsInTheForest:AddButton({
+    Title = "Ether Hub",
+    Description = "WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/ETHERDANTE/Etherbyte-RE-Hub/refs/heads/main/Protected_5086375068947211.lua.txt", true))()
+    end
+})
+
+-- Strongest Battlegrounds tab
+Tabs.StrongestBattleGrounds:AddButton({
+    Title = "XDev Hub",
+    Description = "WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Emerson2-creator/Scripts-Roblox/refs/heads/main/XDevHubBeta.lua"))()
+    end
+})
+
+-- Bedwars tab
+Tabs.Bedwars:AddButton({
+    Title = "Voidware Vape Old",
+    Description = "Loads Voidware Vape Old",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/vapevoidware/main/NewMainScript.lua", true))()
+    end
+})
+Tabs.Bedwars:AddButton({
+    Title = "Voidware Vape Rewrite",
+    Description = "Loads Voidware Vape Rewrite",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VWRewrite/main/NewMainScript.lua", true))()
+    end
+})
+
+-- SaveManager and InterfaceManager setup
+SaveManager:SetLibrary(Fluent)
+InterfaceManager:SetLibrary(Fluent)
+SaveManager:IgnoreThemeSettings()
+SaveManager:SetIgnoreIndexes({})
+InterfaceManager:SetFolder("FluentScriptHub")
+SaveManager:SetFolder("FluentScriptHub/specific-game")
+InterfaceManager:BuildInterfaceSection(Tabs.Settings)
+SaveManager:BuildConfigSection(Tabs.Settings)
+Window:SelectTab(1)
+SaveManager:LoadAutoloadConfig()
